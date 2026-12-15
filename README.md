@@ -62,3 +62,16 @@ FLAGS
 ```./kachok.py --username true --password groot --endpoint=http://localhost:9200 pumpJSONND myindexname /path/to/files/*.json```
 
 You can use glob syntax (e.g '**' for recursive)
+
+## Development in Amp orbs
+
+Amp runs `.agents/setup` to install Python 3.12 and the runtime and development
+dependencies from `Pipfile.lock` into `.venv`. You can rerun it after dependency
+changes. The tests use a local mock HTTP server and need no Elasticsearch service
+or credentials.
+
+Run the test suite with:
+
+```sh
+.venv/bin/python -m unittest discover -v
+```

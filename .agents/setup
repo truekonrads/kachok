@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+echo "Preparing Python 3.12"
+time uv python install 3.12
+time uv venv --python 3.12 --seed --allow-existing .venv
+
+echo "Installing locked runtime and development dependencies"
+time PIPENV_VENV_IN_PROJECT=1 uvx --python 3.12 pipenv==2026.13.1 install --deploy --dev
